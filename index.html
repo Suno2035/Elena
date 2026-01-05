@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадебная заставка: Елена & ??????</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Конфетти */
+        .confetti {
+            position: absolute;
+            top: -20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        .main-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* Компактный контейнер для GIF */
+        .gif-container {
+            width: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            background: #fff;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: fadeInContent 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes fadeInContent {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Имена с интерактивным свечением */
+        .names-display {
+            margin-top: 25px;
+            font-size: 1.8rem;
+            color: #333;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInSimple 1.5s ease-out forwards;
+            animation-delay: 1.2s;
+            font-weight: 300;
+            font-style: italic;
+            cursor: pointer;
+            transition: text-shadow 0.3s ease, color 0.3s ease;
+        }
+
+        .names-display:hover {
+            color: #ff8e8e;
+            text-shadow: 0 0 15px rgba(255, 183, 183, 0.8);
+        }
+
+        /* Дата */
+        .date-display {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            color: #777;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInSimple 1.5s ease-out forwards;
+            animation-delay: 1.8s;
+            letter-spacing: 4px;
+            font-weight: 400;
+        }
+
+        @keyframes fadeInSimple {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .decor-heart {
+            color: #ffcccc;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="confetti-container"></div>
+
+<div class="main-wrapper">
+    <div class="decor-heart">❤️</div>
+
+    <div class="gif-container">
+        <!-- Та самая GIF анимация -->
+        <div class="tenor-gif-embed" 
+             data-postid="20535559" 
+             data-share-method="host" 
+             data-aspect-ratio="0.775" 
+             data-width="100%">
+            <a href="https://tenor.com/view/married-pip-pellens-just-say-yes-wedding-ring-he-put-a-ring-on-it-gif-20535559">Wedding Sticker</a>
+        </div>
+    </div>
+
+    <div class="names-display">
+        Елена & ??????
+    </div>
+
+    <div class="date-display">
+        00.00.26
+    </div>
+</div>
+
+<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+<script>
+    // Создание праздничных конфетти
+    function createConfetti() {
+        const container = document.getElementById('confetti-container');
+        const emojis = ['❤️', '💍', '✨', '🌸'];
+        
+        setInterval(() => {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            confetti.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            confetti.style.opacity = Math.random() * 0.4 + 0.2;
+            
+            container.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 8000);
+        }, 500);
+    }
+
+    window.addEventListener('load', createConfetti);
+</script>
+
+</body>
+</html>
